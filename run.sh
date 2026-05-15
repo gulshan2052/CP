@@ -5,7 +5,7 @@ fi
 
 if [ "$#" -eq 2 ]; then
     if [ "$2" = "-c" ]; then
-        cat /dev/clipboard > input.txt
+        xclip -selection clipboard -o > input.txt
     else
         echo "Invalid option: $2"
         echo "Usage: run <source_file_name> [-c]"
@@ -18,7 +18,7 @@ if [ ! -e "Codes/$1.cpp" ]; then
     exit 1
 fi
 
-rm -f a.exe
+rm -f a.out
 
 error_message=$(g++ "Codes/$1.cpp" 2>&1)
 
@@ -28,6 +28,6 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-./a.exe < input.txt > output.txt
+./a.out < input.txt > output.txt
 
-rm -f a.exe
+rm -f a.out
